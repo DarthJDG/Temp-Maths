@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recreated Maths Papers</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .wrap{max-width:640px;margin:0 auto;}
+  .panel{
+    background:#fff;border:1px solid #ccc;border-radius:6px;
+    box-shadow:0 2px 8px rgba(0,0,0,.4);
+    padding:18px 22px;margin:16px 0;
+  }
+  .panel h2{margin:0 0 4px;font-size:19px;}
+  .panel .desc{margin:0 0 14px;font-size:14px;color:#555;line-height:1.5;}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;}
+  .btns a{
+    flex:1 1 0;min-width:150px;text-align:center;text-decoration:none;
+    padding:10px 12px;border-radius:5px;font-size:14px;font-weight:bold;
+    border:1px solid transparent;transition:filter .12s;
+  }
+  .btns a:hover{filter:brightness(1.07);}
+  .b-blank{background:#eef1f5;color:#1d2733;border-color:#cdd5df;}
+  .b-sol{background:#1551d4;color:#fff;}
+  .b-cand{background:#fdecec;color:#cc1414;border:1px solid #cc1414;}
+  .b-comp{background:#1d2733;color:#fff;}
+  .legend{font-size:13px;color:#555;text-align:center;margin-top:6px;}
+  .legend b.s1{color:#1551d4;} .legend b.s2{color:#cc1414;}
+</style>
+</head>
+<body>
+<section class="page cover" style="min-height:auto;padding:28px 24px">
+  <div class="sheet-inner wrap">
+    <h1>GCSE Mathematics &mdash; Recreated Papers</h1>
+    <p class="sub">Three exam papers rebuilt in HTML from the candidate&rsquo;s photographed scripts.<br>
+       Each paper comes in three versions.</p>
+    <p class="legend">
+      <b>Blank paper</b> &middot;
+      <b class="s1">Worked solutions</b> (model answers in blue) &middot;
+      <b class="s2">Candidate&rsquo;s script</b> (their answers + examiner marks)
+    </p>
+
+    <div class="panel">
+      <h2>Paper 1</h2>
+      <p class="desc">Questions 1&ndash;27 &middot; 80 marks. Percentages, sequences, scatter graph, cuboid.
+         &mdash; candidate scored <b>79/80</b>.</p>
+      <div class="btns">
+        <a class="b-blank" href="paper1.html">Blank paper</a>
+        <a class="b-sol" href="paper1-solved.html">Worked solutions</a>
+        <a class="b-cand" href="paper1-candidate.html">Candidate&rsquo;s script</a>
+        <a class="b-comp" href="paper1-compare.html">Side-by-side</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Paper 2</h2>
+      <p class="desc">Questions 1&ndash;27 &middot; 80 marks. Pictogram, frequency tree, Venn diagram, vectors, quadratic graph.
+         &mdash; candidate scored <b>80/80</b>.</p>
+      <div class="btns">
+        <a class="b-blank" href="paper2.html">Blank paper</a>
+        <a class="b-sol" href="paper2-solved.html">Worked solutions</a>
+        <a class="b-cand" href="paper2-candidate.html">Candidate&rsquo;s script</a>
+        <a class="b-comp" href="paper2-compare.html">Side-by-side</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Paper 3</h2>
+      <p class="desc">Questions 1&ndash;29 &middot; 80 marks. Bar chart, dot patterns, bearings, circle theorem, probability tree.
+         &mdash; candidate scored <b>71/78</b> assessed (Q14 page missing from the source).</p>
+      <div class="btns">
+        <a class="b-blank" href="paper3.html">Blank paper</a>
+        <a class="b-sol" href="paper3-solved.html">Worked solutions</a>
+        <a class="b-cand" href="paper3-candidate.html">Candidate&rsquo;s script</a>
+        <a class="b-comp" href="paper3-compare.html">Side-by-side</a>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,221 @@
+/* ============================================================
+   Shared styling for recreated Edexcel-style GCSE Maths papers
+   ============================================================ */
+
+* { box-sizing: border-box; }
+
+html { background: #525659; }
+
+body {
+  margin: 0;
+  padding: 24px 0 60px;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  color: #000;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- The sheet ---------------------------------------------------------- */
+.page {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto 20px;
+  background: #fff;
+  padding: 18mm 16mm 16mm;
+  box-shadow: 0 3px 14px rgba(0,0,0,.5);
+}
+
+/* Vertical "DO NOT WRITE IN THIS AREA" hatched margins */
+.page::before,
+.page::after {
+  content: "DO NOT WRITE IN THIS AREA";
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 11mm;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7px;
+  letter-spacing: 1px;
+  color: #9aa;
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(150,160,170,.18) 0 2px,
+      transparent 2px 7px);
+}
+.page::before { left: 0; }
+.page::after  { right: 0; transform: rotate(180deg); }
+
+.sheet-inner { position: relative; z-index: 1; }
+
+/* ---- Header block on the first content page ----------------------------- */
+.instructions {
+  text-align: center;
+  font-weight: bold;
+  margin: 0 0 14px;
+  line-height: 1.7;
+}
+
+/* ---- Questions ---------------------------------------------------------- */
+.q {
+  position: relative;
+  padding-left: 34px;
+  margin: 0 0 10px;
+}
+.q::after {            /* horizontal rule that separates each question */
+  content: "";
+  display: block;
+  border-bottom: 1px solid #000;
+  margin-top: 8px;
+}
+.q.no-rule::after { display: none; }
+
+.q-num {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: bold;
+}
+
+.q p { margin: 0 0 9px; line-height: 1.5; }
+.q .gap { height: 22px; }
+.q .gap-lg { height: 60px; }
+.q .gap-xl { height: 120px; }
+
+.subpart { padding-left: 26px; position: relative; }
+.subpart > .lbl {
+  position: absolute;
+  left: 0;
+}
+.indent { padding-left: 26px; }
+
+em.var { font-style: italic; }
+
+/* Quote / speech */
+.speech { font-style: italic; padding-left: 30px; margin: 6px 0; }
+
+/* Fractions */
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 2px;
+  font-size: .92em;
+}
+.frac > span:first-child { border-bottom: 1px solid #000; padding: 0 3px; }
+.frac > span:last-child  { padding: 0 3px; }
+
+/* Answer line with dotted leader */
+.ans {
+  margin: 10px 0 4px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.ans .line {
+  flex: 0 0 auto;
+  width: 55%;
+  border-bottom: 1.5px dotted #555;
+  height: 1.1em;
+}
+.ans .unit { white-space: nowrap; }
+
+/* coords answer */
+.ans-coord { justify-content: flex-end; }
+
+/* Mark allocation e.g. (2) */
+.mark {
+  text-align: right;
+  margin: 2px 0 4px;
+}
+
+/* Total line */
+.total {
+  text-align: right;
+  font-weight: bold;
+  margin-top: 6px;
+}
+
+/* boxed lists / tables ---------------------------------------------------- */
+.numlist {
+  display: flex;
+  justify-content: center;
+  gap: 38px;
+  margin: 14px 0;
+  letter-spacing: 1px;
+}
+.wordbox {
+  border: 1px solid #000;
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 10px;
+  margin: 12px auto;
+  max-width: 92%;
+}
+
+.infobox {
+  border: 1px solid #000;
+  padding: 10px 16px;
+  display: inline-block;
+  margin: 8px 0;
+  line-height: 1.7;
+}
+.infobox .title { font-weight: bold; margin-bottom: 4px; }
+
+table.gcse {
+  border-collapse: collapse;
+  margin: 12px 0;
+}
+table.gcse th, table.gcse td {
+  border: 1px solid #000;
+  padding: 6px 14px;
+  text-align: center;
+}
+
+/* Centre diagrams */
+.fig { text-align: center; margin: 14px 0; }
+.fig svg { max-width: 100%; height: auto; }
+.nad {           /* "diagram NOT accurately drawn" note */
+  font-style: italic;
+  font-size: .9em;
+  text-align: right;
+  margin: 0 0 -6px;
+}
+
+/* Footer */
+.foot {
+  margin-top: 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 12px;
+}
+.foot .turn { font-weight: bold; font-style: italic; }
+.barcode {
+  height: 26px;
+  display: inline-block;
+  background: repeating-linear-gradient(90deg,
+    #000 0 1px, #fff 1px 2px, #000 2px 4px, #fff 4px 5px,
+    #000 5px 7px, #fff 7px 9px, #000 9px 10px, #fff 10px 13px);
+  width: 130px;
+}
+.pageno { font-weight: bold; }
+
+.missing {
+  border: 1px dashed #b00;
+  background: #fff5f5;
+  color: #b00;
+  padding: 14px;
+  text-align: center;
+  font-style: italic;
+  margin: 14px 0;
+}
+
+/* Cover page */
+.cover h1 { text-align: center; font-size: 22px; margin: 6px 0; }
+.cover .sub { text-align: center; font-size: 16px; margin: 2px 0 18px; }
+.cover .navlinks { text-align: center; margin-top: 30px; }

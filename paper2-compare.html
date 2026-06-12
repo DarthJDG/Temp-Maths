@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper 2 — candidate vs solutions</title>
+<style>
+  :root{ --paper-w:794px; --paper-h:22000px; }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;background:#525659;font-family:Arial,Helvetica,sans-serif;}
+  .bar{
+    height:48px;display:flex;align-items:center;gap:16px;padding:0 14px;
+    background:#1d2733;color:#fff;font-size:14px;position:sticky;top:0;z-index:5;
+  }
+  .bar a{color:#9ec1ff;text-decoration:none;font-weight:bold;}
+  .bar .title{font-weight:bold;}
+  .bar label{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;}
+  .heads{display:flex;height:30px;background:#2b3a4a;color:#fff;font-size:13px;font-weight:bold;}
+  .heads div{flex:1 1 0;display:flex;align-items:center;justify-content:center;}
+  .heads .h-cand{background:#7a1d1d;}
+  .heads .h-sol{background:#16357f;}
+  .stage{display:flex;height:calc(100vh - 78px);}
+  .col{flex:1 1 0;height:100%;overflow:auto;border-left:2px solid #111;}
+  .col:first-child{border-left:0;}
+  .scaler{transform-origin:top left;}
+  iframe{width:var(--paper-w);height:var(--paper-h);border:0;display:block;transform-origin:top left;}
+</style>
+</head>
+<body>
+  <div class="bar">
+    <a href="index.html">&#8592; Index</a>
+    <span class="title">Paper 2 &mdash; candidate&rsquo;s script vs worked solutions</span>
+    <label><input type="checkbox" id="sync" checked> Sync scrolling</label>
+  </div>
+  <div class="heads">
+    <div class="h-cand">Candidate&rsquo;s script (80/80)</div>
+    <div class="h-sol">Worked solutions</div>
+  </div>
+  <div class="stage">
+    <div class="col" id="colA"><div class="scaler"><iframe src="paper2-candidate.html" scrolling="no"></iframe></div></div>
+    <div class="col" id="colB"><div class="scaler"><iframe src="paper2-solved.html" scrolling="no"></iframe></div></div>
+  </div>
+
+<script>
+  var PAPER_W = 794;
+  var cols = [document.getElementById('colA'), document.getElementById('colB')];
+
+  function fit(){
+    cols.forEach(function(col){
+      var scaler = col.querySelector('.scaler');
+      var iframe = col.querySelector('iframe');
+      var s = col.clientWidth / PAPER_W;
+      iframe.style.transform = 'scale(' + s + ')';
+      scaler.style.width  = (PAPER_W * s) + 'px';
+      scaler.style.height = (iframe.offsetHeight * s) + 'px';
+    });
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  fit();
+
+  var lock = false;
+  var sync = document.getElementById('sync');
+  function mirror(from, to){
+    if(!sync.checked || lock) return;
+    lock = true;
+    to.scrollTop = from.scrollTop;
+    to.scrollLeft = from.scrollLeft;
+    requestAnimationFrame(function(){ lock = false; });
+  }
+  cols[0].addEventListener('scroll', function(){ mirror(cols[0], cols[1]); });
+  cols[1].addEventListener('scroll', function(){ mirror(cols[1], cols[0]); });
+</script>
+</body>
+</html>
